@@ -1,0 +1,164 @@
+<br>
+<br>
+<br>
+<div class="exams-container">
+  <header class="header">
+    <div class="header-content">
+      <h1>الاختبارات المتاحة</h1>
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <input 
+          type="search" 
+          placeholder="ابحث هنا" 
+          class="search-input"
+          [(ngModel)]="searchTerm">
+      </div>
+    </div>
+  </header>
+
+  <!-- Filter Section -->
+  <div class="filter-section">
+    <button 
+      *ngFor="let category of categories"
+      [class.active]="selectedCategory === category.id"
+      (click)="scrollToCategory(category.id)"
+      class="filter-btn">
+      {{ category.name }}
+    </button>
+  </div>
+
+  <!-- Exams Grid -->
+  <div class="exams-grid">
+    <div 
+      class="section" 
+      *ngIf="filteredExams('monthly').length > 0"
+      id="section-monthly">
+      <h2 class="section-title">اختبارات التوجيه والإرشاد</h2>
+      <div class="cards-grid">
+        <div *ngFor="let exam of filteredExams('monthly')" class="exam-card">
+          <div class="card-icon-wrapper">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="23" height="25" viewBox="0 0 23 25" fill="none">
+                <path d="M17.7395 9.17612L17.1255 10.2583C16.5479 11.2763 16.2591 11.7853 15.6302 11.8297C15.0012 11.8741 14.7346 11.5103 14.2013 10.7826C13.6061 9.97036 13.2292 9.01586 13.0956 8.0178C12.9707 7.0853 12.9083 6.61904 12.7573 6.39011C12.5162 6.0247 12.0318 5.82368 11.6697 5.61093C10.7159 5.05061 10.2391 4.77045 10.1138 4.29489C9.98862 3.81932 10.2639 3.33407 10.8146 2.36357C11.3652 1.39306 11.6405 0.907812 12.1079 0.780384C12.5752 0.652957 13.0521 0.933117 14.0058 1.49344C14.3679 1.70619 14.7812 2.03257 15.2127 2.06234C15.4831 2.08099 15.9111 1.90286 16.7671 1.54661C17.6833 1.16531 18.6841 1.02025 19.673 1.13866C20.5589 1.24474 21.0019 1.29778 21.2785 1.8743C21.5552 2.45083 21.2664 2.9598 20.6889 3.97774L20.0756 5.05862M17.7395 9.17612L18.2461 9.47373C19.3634 10.1302 20.7922 9.74062 21.4373 8.6036C22.0824 7.46659 21.6996 6.0127 20.5822 5.35624L20.0756 5.05862M17.7395 9.17612L20.0756 5.05862" stroke="#145274" stroke-width="1.5"/>
+                <path d="M5.41667 13.5833C5.41667 14.872 4.372 15.9167 3.08333 15.9167C1.79467 15.9167 0.75 14.872 0.75 13.5833C0.75 12.2947 1.79467 11.25 3.08333 11.25C4.372 11.25 5.41667 12.2947 5.41667 13.5833Z" stroke="#145274" stroke-width="1.5"/>
+                <path d="M4.25 12.4173L12.4167 6.58398" stroke="#145274" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M5.41602 24.084H13.5827" stroke="#145274" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4.25 15.916L10.0833 24.0827" stroke="#145274" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          
+          <h3 class="card-title">{{ exam.title }}</h3>
+          <p class="card-subtitle">{{ exam.description }}</p>
+          
+          <div class="card-info">
+            <div class="info-item">
+              <span class="label">الوقت بالدقائق</span>
+              <span class="value">{{ exam.duration }}</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-item">
+              <span class="label">عدد الأسئلة</span>
+              <span class="value">{{ exam.questionsCount }}</span>
+            </div>
+          </div>
+
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span>أ/ أحمد أحمد</span>
+            </div>
+            <div class="meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>5 أكتوبر، 2025 و 3 أيام و 5 دقيقة</span>
+            </div>
+          </div>
+          
+          <button 
+            class="btn-start" 
+            (click)="startExam(exam.id)"
+            [disabled]="exam.status === 'completed'">
+            {{ exam.status === 'completed' ? 'تم الإكمال' : 'ابدأ الاختبار الآن' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- اختبارات علم النفس Section -->
+    <div 
+      class="section" 
+      *ngIf="filteredExams('level').length > 0"
+      id="section-level">
+      <h2 class="section-title">اختبارات علم النفس</h2>
+      <div class="cards-grid">
+        <div *ngFor="let exam of filteredExams('level')" class="exam-card">
+          <div class="card-icon-wrapper">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="23" height="25" viewBox="0 0 23 25" fill="none">
+                <path d="M17.7395 9.17612L17.1255 10.2583C16.5479 11.2763 16.2591 11.7853 15.6302 11.8297C15.0012 11.8741 14.7346 11.5103 14.2013 10.7826C13.6061 9.97036 13.2292 9.01586 13.0956 8.0178C12.9707 7.0853 12.9083 6.61904 12.7573 6.39011C12.5162 6.0247 12.0318 5.82368 11.6697 5.61093C10.7159 5.05061 10.2391 4.77045 10.1138 4.29489C9.98862 3.81932 10.2639 3.33407 10.8146 2.36357C11.3652 1.39306 11.6405 0.907812 12.1079 0.780384C12.5752 0.652957 13.0521 0.933117 14.0058 1.49344C14.3679 1.70619 14.7812 2.03257 15.2127 2.06234C15.4831 2.08099 15.9111 1.90286 16.7671 1.54661C17.6833 1.16531 18.6841 1.02025 19.673 1.13866C20.5589 1.24474 21.0019 1.29778 21.2785 1.8743C21.5552 2.45083 21.2664 2.9598 20.6889 3.97774L20.0756 5.05862M17.7395 9.17612L18.2461 9.47373C19.3634 10.1302 20.7922 9.74062 21.4373 8.6036C22.0824 7.46659 21.6996 6.0127 20.5822 5.35624L20.0756 5.05862M17.7395 9.17612L20.0756 5.05862" stroke="#145274" stroke-width="1.5"/>
+                <path d="M5.41667 13.5833C5.41667 14.872 4.372 15.9167 3.08333 15.9167C1.79467 15.9167 0.75 14.872 0.75 13.5833C0.75 12.2947 1.79467 11.25 3.08333 11.25C4.372 11.25 5.41667 12.2947 5.41667 13.5833Z" stroke="#145274" stroke-width="1.5"/>
+                <path d="M4.25 12.4173L12.4167 6.58398" stroke="#145274" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M5.41602 24.084H13.5827" stroke="#145274" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4.25 15.916L10.0833 24.0827" stroke="#145274" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          
+          <h3 class="card-title">{{ exam.title }}</h3>
+          <p class="card-subtitle">{{ exam.description }}</p>
+          
+          <div class="card-info">
+            <div class="info-item">
+              <span class="label">الوقت بالدقائق</span>
+              <span class="value">{{ exam.duration }}</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-item">
+              <span class="label">عدد الأسئلة</span>
+              <span class="value">{{ exam.questionsCount }}</span>
+            </div>
+          </div>
+
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span>أ/ أحمد أحمد</span>
+            </div>
+            <div class="meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>5 أكتوبر، 2025 و 3 أيام و 5 دقيقة</span>
+            </div>
+          </div>
+          
+          <button 
+            class="btn-start" 
+            (click)="startExam(exam.id)"
+            [disabled]="exam.status === 'completed'">
+            {{ exam.status === 'completed' ? 'تم الإكمال' : 'ابدأ الاختبار الآن' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-testimonials></app-testimonials>
+<app-faq></app-faq>

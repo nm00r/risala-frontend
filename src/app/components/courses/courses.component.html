@@ -1,0 +1,90 @@
+<br>
+<br>
+<div class="courses-page" dir="rtl">
+  <!-- Header Section with Search and Tabs -->
+  <div class="page-header">
+    <h1 class="main-title">الدورات المتاحة</h1>
+    
+    <!-- Search Bar -->
+    <div class="search-container">
+      <div class="search-box">
+        <input 
+          type="text" 
+          [(ngModel)]="searchQuery"
+          placeholder="بحث عن الدورة"
+          class="search-input"
+        />
+        <button (click)="onSearch()" class="search-button">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4.35-4.35" 
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Dropdown (optional) -->
+      <select class="filter-dropdown">
+        <option>حسب التخصص</option>
+        <option>التوجيه والإرشاد</option>
+        <option>علم النفس</option>
+        <option>التربوي العام</option>
+      </select>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <div class="tabs-container">
+      @for (tab of tabs; track tab.id) {
+        <button 
+          class="tab-button"
+          [class.active]="activeTab === tab.id"
+          (click)="setActiveTab(tab.id)"
+        >
+          {{ tab.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Courses Sections -->
+  <section id="guidance-section" class="courses-section">
+    <div class="header-row">
+      <h2 class="section-title">دورات التوجيه والإرشاد</h2>
+      <p class="more-link">3 دورات . مستوى متقدم</p>
+    </div>
+
+    <div class="cards-list">
+      @for (course of courses; track course.id) {
+        <app-card-course [course]="course" />
+      }
+    </div>
+  </section>
+
+  <section id="psychology-section" class="courses-section">
+    <div class="header-row">
+      <h2 class="section-title">دورات علم النفس</h2>
+      <p class="more-link">5 دورات . مستوى متوسط</p>
+    </div>
+
+    <div class="cards-list">
+      @for (course of courses2; track course.id) {
+        <app-card-course [course]="course" />
+      }
+    </div>
+  </section>
+
+  <section id="general-section" class="courses-section">
+    <div class="header-row">
+      <h2 class="section-title">دورات التربوي العام</h2>
+      <p class="more-link">دورة واحدة . مستوى مبتدئ</p>
+    </div>
+
+    <div class="cards-list">
+      @for (course of courses3; track course.id) {
+        <app-card-course [course]="course" />
+      }
+    </div>
+  </section>
+
+  <app-testimonials></app-testimonials>
+  <app-faq></app-faq>
+</div>

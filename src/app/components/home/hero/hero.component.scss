@@ -1,0 +1,213 @@
+.hero-section {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px 0;
+  position: relative;
+}
+
+.hero-content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.hero-text-content {
+  flex: 1;
+  text-align: right;
+  margin-top: 20px;
+}
+
+.hero-text-content h6 {
+  font-size: 12px;
+  color: rgba(20, 82, 116, 1);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.hero-text-content h2 {
+  font-size: 40px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: rgba(38, 46, 55, 1);
+}
+
+.hero-text-content p {
+  font-size: 20px;
+  color: rgba(38, 46, 55, 1);
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+
+.cta-btn {
+  background-color: rgba(20, 82, 116, 1);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: rgba(20, 82, 116, 0.7);
+}
+
+/* ===== Image ===== */
+.hero-image-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 800px;
+  height: 700px;
+  display: block;
+  border-radius: 12px;
+}
+
+/* ===== Stats Bar ===== */
+.stats-bar {
+  width: 100%;
+  background: rgba(20, 82, 116, 1);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px 64px;
+  border-radius: 1px;
+  margin-top: 0;
+  z-index: 2;
+  position: relative;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  flex-wrap: nowrap;
+}
+
+.stat {
+  flex: 0 1 160px;
+  text-align: center;
+  position: relative;
+}
+
+.stat:not(:first-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 60px;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.stat h3 {
+  font-size: 40px;
+  margin-bottom: 2px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat p {
+  font-size: 18px;
+  margin-top: 8px;
+  opacity: 0.9;
+  line-height: 1.2;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .hero-content-wrapper {
+    gap: 30px;
+  }
+
+  .hero-text-content h2 {
+    font-size: 28px;
+  }
+
+  .hero-image {
+    max-width: 320px;
+  }
+
+  .stats-bar {
+    margin-top: -35px;
+  }
+
+  .stat {
+    flex: 0 1 140px;
+  }
+}
+
+/* ===== موبايل ===== */
+@media (max-width: 768px) {
+  .hero-section {
+    margin-top: 100px;
+    padding: 30px 15px;
+  }
+
+  /* 🟢 الكلام فوق، الصورة والكاونتر بعده */
+  .hero-content-wrapper {
+    flex-direction: column; /* كان column-reverse قبل */
+    gap: 20px;
+  }
+
+  .hero-text-content {
+    text-align: center;
+  }
+
+  .hero-text-content h6 {
+    font-size: 10px;
+  }
+
+  .hero-text-content h2 {
+    font-size: 20px;
+    line-height: 1.5;
+  }
+
+  .hero-text-content p {
+    font-size: 13px;
+  }
+
+  .cta-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .hero-image {
+    max-width: 300px;
+    height: auto;
+  }
+
+  /* 🟢 الكاونتر بالعرض */
+  .stats-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 15px 10px;
+    margin-top: 0;
+    flex-wrap: nowrap;
+  }
+
+  .stat {
+    flex: 1;
+  }
+
+  .stat:not(:last-child)::after {
+    display: block; /* نرجع الخط بين العناصر */
+    height: 40px;
+  }
+
+  .stat h3 {
+    font-size: 20px;
+  }
+
+  .stat p {
+    font-size: 11px;
+  }
+}

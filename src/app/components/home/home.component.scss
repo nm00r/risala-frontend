@@ -1,0 +1,373 @@
+.features-section {
+  text-align: center;
+  padding: 50px 20px;
+  color: #111827;
+
+  .title {
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: #0A0B0E;
+  }
+
+  .subtitle {
+    color: #262E37;
+    font-size: 24px;
+    margin-bottom: 50px;
+  }
+
+  .features-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+
+    .feature-item {
+      width: 300px;
+      padding: 20px;
+      text-align: center;
+
+      .icon {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &.green { background: #E4F6EE; }
+        &.red { background: #F9E7E7; }
+        &.blue { background: #E2F6E2; }
+
+        svg { width: 40px; height: 40px; }
+      }
+
+      h3 {
+        font-size: 22px;
+        margin-bottom: 10px;
+      }
+
+      p {
+        color: #444;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+    }
+  }
+}
+
+/* ===== Courses Section ===== */
+.courses-section {
+  padding: 60px 20px;
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0A0B0E;
+    }
+
+    .more-link {
+      font-size: 16px;
+      color: #145274;
+      text-decoration: underline;
+    }
+  }
+
+  .cards-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
+
+/* ===== Hero Section ===== */
+.hero-section {
+  padding: 80px 20px;
+  background: #F8FAFB;
+
+  .hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+
+    .image-content img {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .text-content {
+        margin-top: 60px;
+      max-width: 600px;
+
+      h2 {
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: #0A0B0E;
+      }
+
+      p {
+        color: #262E37;
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+      }
+
+      .primary-btn {
+        background: #145274;
+        color: #fff;
+        border: none;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+
+        &:hover {
+          background: #0F425B;
+        }
+      }
+    }
+  }
+}
+
+/* ===== FAQ Section ===== */
+.faq-section {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 60px 20px;
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+  background: transparent;
+}
+
+/* Title */
+.faq-title {
+  font-size: 40px;
+  font-weight: 800;
+  margin-bottom: 50px;
+  color: #0A0B0E;
+  text-align: center;
+}
+
+/* Accordion */
+.accordion-item {
+  border: none;
+  background: transparent;
+  margin-bottom: 15px;
+}
+
+.accordion-header {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 15px;
+  text-align: right;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.accordion-header:hover {
+  background-color: transparent;
+}
+
+.icon {
+  font-size: 24px;
+  color: #888;
+}
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 15px;
+  transition: all 0.3s ease;
+  color: #444;
+  font-size: 15px;
+  line-height: 1.7;
+  background: transparent;
+}
+
+.accordion-body.show {
+  max-height: 200px;
+  padding: 10px 15px 15px;
+}
+
+/* CTA Box */
+.cta-box {
+  background-color: #EBF4F7;
+  border-radius: 12px;
+  padding: 40px 30px;
+  text-align: center;
+  margin-top: 60px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.avatars {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.avatars img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  margin-left: -10px;
+  object-fit: cover;
+}
+
+.cta-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 15px 0;
+  color: #0A0B0E;
+}
+
+.cta-text {
+  color: #262E37;
+  margin-bottom: 25px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.cta-btn {
+  background-color: #145274;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.cta-btn:hover {
+  background-color: #144bb5;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .features-section {
+    .title { font-size: 20px; }
+    .subtitle { font-size: 16px; }
+  }
+
+  .hero-section {
+    .hero-content {
+      flex-direction: column;
+      text-align: center;
+
+      .text-content {
+        h2 { font-size: 24px; }
+        p { font-size: 14px; }
+      }
+    }
+  }
+
+  .courses-section .header-row .section-title {
+    font-size: 20px;
+  }
+
+  /* FAQ Responsive */
+  .faq-section {
+    padding: 40px 20px;
+    margin: 40px auto;
+  }
+
+  .faq-title {
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+
+  .accordion-header {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .accordion-body {
+    font-size: 14px;
+  }
+
+  .accordion-body.show {
+    max-height: 300px;
+  }
+
+  .cta-box {
+    padding: 25px 15px;
+    margin-top: 40px;
+  }
+
+  .avatars img {
+    width: 35px;
+    height: 35px;
+  }
+
+  .cta-title {
+    font-size: 18px;
+  }
+
+  .cta-text {
+    font-size: 14px;
+  }
+
+  .cta-btn {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+}
+// Add to existing home.component.scss
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #145274;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+  }
+  
+  p {
+    color: #666;
+    font-size: 16px;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  width: 100%;
+  
+  p {
+    color: #666;
+    font-size: 18px;
+  }
+}

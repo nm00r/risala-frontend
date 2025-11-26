@@ -1,0 +1,127 @@
+.testimonials-section {
+  text-align: center;
+  padding: 60px 20px;
+
+  .section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #000;
+  }
+
+  .testimonial-card {
+    background: #EDF4F7;
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .testimonial-text {
+    color: #222;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    margin-bottom: 25px;
+  }
+
+  .author-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    .author-name {
+      font-size: 0.85rem;
+      color: #555;
+      font-weight: 500;
+    }
+
+    .author-image {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 15px;
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #cfd6dc;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &.active {
+        background-color: #145274;
+        width: 28px;
+        border-radius: 5px;
+      }
+    }
+  }
+}
+
+/* أجهزة التابلت */
+@media (max-width: 992px) {
+  .testimonials-section {
+    padding: 50px 15px;
+
+    .section-title {
+      font-size: 1.6rem;
+    }
+
+    .testimonial-card {
+      padding: 28px 20px;
+      max-width: 100%;
+    }
+
+    .testimonial-text {
+      font-size: 1rem;
+    }
+  }
+}
+
+/* الموبايل */
+@media (max-width: 600px) {
+  .testimonials-section {
+    padding: 40px 15px;
+
+    .section-title {
+      font-size: 1.4rem;
+    }
+
+    .testimonial-card {
+      padding: 22px 16px;
+    }
+
+    .testimonial-text {
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .author-name {
+      font-size: 0.8rem;
+    }
+
+    .author-image {
+      width: 28px;
+      height: 28px;
+    }
+
+    .dots .dot {
+      width: 6px;
+      height: 6px;
+
+      &.active {
+        width: 20px;
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+<article class="card" dir="rtl" aria-label="بطاقة دورة">
+  <div class="img-wrap">
+    <img [src]="course.imageUrl" [alt]="course.title" />
+    @if (course.badge) {
+      <span class="badge">{{ course.badge }}</span>
+    }
+  </div>
+
+  <div class="content">
+    <h3 class="title">{{ course.title }}</h3>
+    @if (course.subtitle) {
+      <p class="subtitle">{{ course.subtitle }}</p>
+    }
+    <div class="divider"></div>
+    @if (course.instructor) {
+      <div class="instructor">
+        <img [src]="course.instructor.avatarUrl" [alt]="course.instructor.name" class="avatar" />
+        <span class="name">{{ course.instructor.name }}</span>
+      </div>
+    }
+
+    <div class="meta">
+      <div class="meta-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="15" viewBox="0 0 14 15" fill="none">
+          <path d="M10.832 0.5V1.83333M2.83203 0.5V1.83333" stroke="#0B3D67" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5.4987 10.4997L5.49869 8.06449C5.49869 7.93664 5.40753 7.83301 5.29509 7.83301H4.83203M7.91847 10.4997L8.82148 8.06578C8.86371 7.95198 8.77392 7.83301 8.64582 7.83301H7.4987" stroke="#0B3D67" stroke-linecap="round"/>
+          <path d="M0.5 7.32915C0.5 4.42428 0.5 2.97185 1.33475 2.06942C2.16949 1.16699 3.51299 1.16699 6.2 1.16699H7.46667C10.1537 1.16699 11.4972 1.16699 12.3319 2.06942C13.1667 2.97185 13.1667 4.42428 13.1667 7.32915V7.6715C13.1667 10.5764 13.1667 12.0288 12.3319 12.9312C11.4972 13.8337 10.1537 13.8337 7.46667 13.8337H6.2C3.51299 13.8337 2.16949 13.8337 1.33475 12.9312C0.5 12.0288 0.5 10.5764 0.5 7.6715V7.32915Z" stroke="#0B3D67" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2.83203 4.5H10.832" stroke="#0B3D67" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>{{ course.duration ?? '—' }}</span>
+      </div>
+
+      <div class="price">{{ course.priceLabel ?? '—' }}</div>
+    </div>
+
+    <button class="join-btn" [routerLink]="['/course-details']" [queryParams]="{id: course.id}">
+      احجز الدورة
+    </button>
+  </div>
+</article>

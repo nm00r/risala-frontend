@@ -1,0 +1,97 @@
+<div class="login-split" dir="rtl">
+  <!-- Right Panel -->
+  <div class="panel right">
+    <div class="form-card">
+      <h2 class="welcome text-center">أهلاً بعودتك!</h2>
+      <p class="small text-center">سجل دخولك للمتابعة لتجربتك التعليمية.</p>
+
+      <!-- رسالة خطأ عامة -->
+      <div class="alert alert-danger" *ngIf="errorMessage" role="alert">
+        {{ errorMessage }}
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+        <!-- Email Input -->
+        <div class="input-wrapper">
+          <label class="input-label" 
+                 [class.error]="emailControl?.invalid && emailControl?.touched">
+            <span class="icon"><i class="fa-regular fa-envelope"></i></span>
+            <input 
+              type="email" 
+              formControlName="email" 
+              placeholder="البريد الإلكتروني" 
+            />
+            <span class="error-icon" 
+                  *ngIf="emailControl?.invalid && emailControl?.touched">
+              <i class="fa-solid fa-circle-exclamation"></i>
+            </span>
+          </label>
+          <div class="error-message" 
+               *ngIf="emailControl?.invalid && emailControl?.touched">
+            {{ getEmailError() }}
+          </div>
+        </div>
+
+        <!-- Password Input -->
+        <div class="input-wrapper">
+          <label class="input-label"
+                 [class.error]="passwordControl?.invalid && passwordControl?.touched">
+            <span class="icon"><i class="fa-solid fa-lock"></i></span>
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="كلمة المرور"
+            />
+            <button type="button" class="toggle-password" (click)="togglePasswordVisibility()">
+              <i class="fa" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+            </button>
+            <span class="error-icon" 
+                  *ngIf="passwordControl?.invalid && passwordControl?.touched">
+              <i class="fa-solid fa-circle-exclamation"></i>
+            </span>
+          </label>
+          <div class="error-message" 
+               *ngIf="passwordControl?.invalid && passwordControl?.touched">
+            {{ getPasswordError() }}
+          </div>
+        </div>
+
+        <button class="btn-primary" type="submit" [disabled]="loginForm.invalid || isLoading">
+          <span *ngIf="!isLoading">تسجيل الدخول</span>
+          <span *ngIf="isLoading">
+            <i class="fa fa-spinner fa-spin"></i> جاري تسجيل الدخول...
+          </span>
+        </button>
+      </form>
+
+      <div class="divider"><span>أو</span></div>
+
+      <div class="socials">
+        <button class="btn-social facebook" type="button">
+          Facebook  <i class="fa-brands fa-facebook-f"></i>
+        </button>
+        <button class="btn-social google" type="button">
+          Google  <i class="fa-brands fa-google"></i>
+        </button>
+      </div>
+
+      <a class="create-account" routerLink="/signup">ليس لديك حساب؟ أنشئ حساباً جديداً</a>
+    </div>
+  </div>
+
+  <!-- Left Panel -->
+  <div class="panel left">
+    <div class="image-wrapper">
+      <img
+        src="assets/img/15844b021252eafe03c6030197bc5efba2502a19.png"
+        alt="classroom"
+      />
+      <div class="overlay">
+        <h1 class="title">بوابتك للتميّز المهني</h1>
+        <p class="subtitle">
+          انضم إلى منصتنا التعليمية الرائدة وابدأ رحلتك نحو تحقيق أهدافك المهنية بثقة واحترافية.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,115 @@
+<br>
+<br>
+<br>
+<div class="exam-container" *ngIf="!loading && !error">
+  <div class="exam-header">
+    <div class="exam-info">
+      <h1>{{ examTitle }}</h1>
+      <div class="info-badges">
+        <span class="badge timer" [class.warning]="remainingMinutes < 5">
+          {{ formatTime() }}
+        </span>
+        <span class="badge">عدد الأسئلة: {{ questions.length }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exam-content">
+    
+    <div class="questions-nav">
+      <h3>قائمة الأسئلة</h3>
+      <div class="question-numbers">
+        <button
+          *ngFor="let q of questions; let i = index"
+          [class.active]="currentQuestionIndex === i"
+          [class.answered]="q.selectedAnswer"
+          (click)="goToQuestion(i)"
+          class="question-number">
+          {{ i + 1 }}
+        </button>
+      </div>
+      <div class="nav-legend">
+        <div class="legend-item">
+          <span class="legend-box answered"></span>
+          <span>تم الإجابة</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-box current"></span>
+          <span>السؤال الحالي</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-box"></span>
+          <span>لم يتم الإجابة</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="question-content">
+      <div class="question-header">
+        <h2>السؤال {{ currentQuestionIndex + 1 }} من {{ questions.length }}</h2>
+        <div class="progress-bar">
+          <div 
+            class="progress-fill" 
+            [style.width.%]="(answeredCount / questions.length) * 100">
+          </div>
+        </div>
+        <p class="progress-text">تم الإجابة على {{ answeredCount }} من {{ questions.length }} سؤال</p>
+      </div>
+
+      <div class="question-box">
+        <p class="question-text">{{ currentQuestion.text }}</p>
+        
+        <div class="options">
+          <label 
+            *ngFor="let answer of currentQuestion.answers; let i = index"
+            class="option"
+            [class.selected]="currentQuestion.selectedAnswer === answer.id">
+            <input 
+              type="radio" 
+              [name]="'question-' + currentQuestion.id"
+              [value]="answer.id"
+              [(ngModel)]="currentQuestion.selectedAnswer">
+            <span class="option-label">{{ getLetter(i) }}.</span>
+            <span class="option-text">{{ answer.text }}</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question-actions">
+        <button 
+          class="btn-secondary"
+          (click)="previousQuestion()"
+          [disabled]="currentQuestionIndex === 0">
+          السابق
+        </button>
+        
+        <button 
+          *ngIf="currentQuestionIndex < questions.length - 1"
+          class="btn-primary"
+          (click)="nextQuestion()">
+          التالي
+        </button>
+
+        <button 
+          *ngIf="currentQuestionIndex === questions.length - 1"
+          class="btn-success"
+          (click)="submitExam()">
+          إنهاء الاختبار
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="loading-container" *ngIf="loading">
+  <div class="spinner"></div>
+  <p>جاري تحميل الاختبار...</p>
+</div>
+
+<div class="error-container" *ngIf="error">
+  <div class="error-icon">⚠️</div>
+  <h2>حدث خطأ</h2>
+  <p>{{ error }}</p>
+  <button class="btn-primary" (click)="backToExams()">العودة للاختبارات</button>
+</div>

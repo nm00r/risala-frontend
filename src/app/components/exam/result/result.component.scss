@@ -1,0 +1,258 @@
+.result-container {
+  min-height: 100vh;
+
+  direction: rtl;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 40px 20px;
+}
+
+.result-header {
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.result-card {
+
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+
+
+  h1 {
+    font-size: 20px;
+    color: #333;
+    margin: 0 0 20px 0;
+    font-weight: 600;
+  }
+
+  h2 {
+    font-size: 18px;
+    color: #333;
+    margin: 15px 0 10px 0;
+    font-weight: 600;
+  }
+}
+
+.success-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #28a745, #20c997);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  color: white;
+  animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+.result-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+// Main Score Card
+.main-score-card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+
+  .score-display {
+    margin: 0 0 20px 0;
+
+    .score-label {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .score-value {
+      font-size: 36px;
+      font-weight: bold;
+      color: #28a745;
+      line-height: 1;
+    }
+  }
+
+  .percentage-bar {
+    width: 100%;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0 0 20px 0;
+
+    .percentage-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #28a745, #20c997);
+      transition: width 0.5s ease-out;
+      border-radius: 4px;
+    }
+  }
+
+  .score-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+
+    .stat-item {
+      flex: 1;
+      text-align: center;
+
+      .stat-label {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 8px;
+      }
+
+      .stat-value {
+        font-size: 22px;
+        font-weight: bold;
+        color: #333;
+      }
+    }
+  }
+}
+
+// Action Buttons
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 14px 35px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  flex: 1;
+  min-width: 180px;
+}
+
+.btn-primary {
+  background: #1e5a8e;
+  color: white;
+  box-shadow: 0 2px 8px rgba(30, 90, 142, 0.3);
+
+  &:hover {
+    background: #164670;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(30, 90, 142, 0.4);
+  }
+}
+
+.btn-secondary {
+  background: white;
+  color: #1e5a8e;
+  border: 2px solid #d0d0d0;
+
+  &:hover {
+    background: #f5f5f5;
+    border-color: #1e5a8e;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .result-container {
+    padding: 20px 15px;
+  }
+
+  .result-card {
+    padding: 30px 20px;
+
+    h1 {
+      font-size: 18px;
+    }
+
+    h2 {
+      font-size: 16px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+    }
+  }
+
+  .success-icon {
+    width: 50px;
+    height: 50px;
+
+    svg {
+      width: 30px;
+      height: 30px;
+    }
+  }
+
+  .main-score-card {
+    padding: 25px 20px;
+
+    .score-display .score-value {
+      font-size: 30px;
+    }
+
+    .score-stats {
+      flex-direction: column;
+      gap: 15px;
+
+      .stat-item .stat-value {
+        font-size: 20px;
+      }
+    }
+  }
+
+  .btn-primary, .btn-secondary {
+    padding: 12px 25px;
+    font-size: 14px;
+    min-width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .result-card {
+    h1 {
+      font-size: 16px;
+    }
+
+    h2 {
+      font-size: 15px;
+    }
+  }
+
+  .main-score-card {
+    .score-display .score-value {
+      font-size: 28px;
+    }
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    min-width: unset;
+  }
+}

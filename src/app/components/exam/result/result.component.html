@@ -1,0 +1,104 @@
+<div class="result-container" *ngIf="!loading">
+  <div class="result-header">
+    <div class="result-card">
+      <h1>نتيجة {{ examTitle }}</h1>
+      
+      <div class="success-icon" [ngClass]="gradeStatus">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2>{{ gradeMessage }}</h2>
+      <p class="subtitle">{{ gradeDescription }}</p>
+    </div>
+  </div>
+
+  <div class="result-content">
+    <div class="main-score-card">
+      <div class="score-display">
+        <div class="score-label">النتيجة النهائية</div>
+        <div class="score-value">{{ totalScore }}/{{ maxScore }}</div>
+      </div>
+      
+      <div class="percentage-bar">
+        <div class="percentage-fill" [style.width.%]="scorePercentage"></div>
+      </div>
+      
+      <div class="score-stats">
+        <div class="stat-item">
+          <div class="stat-label">النسبة المئوية</div>
+          <div class="stat-value">{{ scorePercentage }}%</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">الإجابات الصحيحة</div>
+          <div class="stat-value correct">{{ correctAnswers }}</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">الإجابات الخاطئة</div>
+          <div class="stat-value wrong">{{ wrongAnswers }}</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">لم يتم الإجابة</div>
+          <div class="stat-value unanswered">{{ unansweredQuestions }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn-primary" (click)="backToExams()">العودة للاختبارات</button>
+      <button class="btn-secondary" (click)="reviewAnswers()">مراجعة الإجابات</button>
+    </div>
+
+    <div class="questions-review">
+      <div class="review-filters">
+        <button 
+          *ngFor="let filter of filters"
+          [class.active]="activeFilter === filter.id"
+          (click)="activeFilter = filter.id"
+          class="filter-btn">
+          {{ filter.label }}
+        </button>
+      </div>
+
+      <div class="questions-list">
+        <div 
+          *ngFor="let question of filteredQuestions; let i = index" 
+          class="question-review-card"
+          [ngClass]="getQuestionStatus(question)">
+          
+          <div class="question-header-review">
+            <span class="question-number">السؤال {{ i + 1 }}</span>
+            <span class="question-status-badge">
+              {{ getQuestionStatus(question) === 'correct-answer' ? 'إجابة صحيحة' : 
+                 getQuestionStatus(question) === 'wrong-answer' ? 'إجابة خاطئة' : 
+                 'لم يتم الإجابة' }}
+            </span>
+          </div>
+
+          <p class="question-text-review">{{ question.text }}</p>
+
+          <div class="answers-review">
+            <div 
+              *ngFor="let answer of question.answers"
+              class="answer-item"
+              [ngClass]="{
+                'correct': answer.isCorrect,
+                'selected': question.selectedAnswer === answer.id,
+                'wrong-selected': question.selectedAnswer === answer.id && !answer.isCorrect
+              }">
+              <span class="answer-text">{{ answer.text }}</span>
+              <span class="answer-icon" *ngIf="answer.isCorrect">✓</span>
+              <span class="answer-icon wrong" *ngIf="question.selectedAnswer === answer.id && !answer.isCorrect">✗</span>
+            </div>
+          </div>
+
+          <div class="answer-explanation" *ngIf="!isCorrect(question) && question.selectedAnswer">
+            <strong>الإجابة الصحيحة:</strong> {{ getCorrectAnswer(question) }}
+            <br>
+            <strong>إجابتك:</strong> {{ getSelectedAnswerText(question) }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

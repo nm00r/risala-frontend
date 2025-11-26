@@ -1,0 +1,1048 @@
+/* Main Wrapper */
+.page-wrapper {
+  min-height: 100vh;
+}
+
+.container{
+    max-width: 1240px;
+    margin: 20px auto;
+}
+
+/* Blue Header Section */
+.blue-header {
+  background: #083751;
+  min-height: 530px;
+  padding: 64px;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.header-content {
+  padding-top: 30px;
+}
+
+/* Instructor Badge */
+.instructor-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.instructor-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.instructor-name {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 500;
+}
+
+/* Course Title */
+.course-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+/* Course Description */
+.course-description {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.price-value {
+  font-size: 30px;
+  font-weight: 700;
+  color: white;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+  padding-right: 40px;
+}
+
+.btn {
+  padding: 14px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn-join {
+  background-color: white;
+  color: #0a3d5c;
+}
+
+.btn-watch {
+  background-color: transparent;
+  color: white;
+  border: 1px solid #0c2b3ff6;
+}
+
+/* Rating Section */
+.rating-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-right: 40px;
+}
+
+.rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.star-icon {
+  font-size: 24px;
+}
+
+.rating-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+}
+
+.rating-details {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.separator {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* White Card Section */
+.white-card-section {
+  margin-top: -100px;
+  padding-bottom: 60px;
+  position: relative;
+  z-index: 10;
+}
+
+.white-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 40px;
+}
+
+/* Video Section */
+.video-section {
+  padding-left: 30px;
+}
+
+.video-container {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  margin-bottom: 25px;
+}
+
+.video-container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.video-thumbnail {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.play-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.play-button {
+  transition: transform 0.3s ease;
+}
+
+.video-container:hover .play-button {
+  transform: scale(1.1);
+}
+
+/* Video Info */
+.video-info {
+  padding-right: 10px;
+}
+
+.intro-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.intro-description {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+/* Sections List */
+.sections-list {
+  padding-right: 30px;
+  border-right: 1px solid #e0e0e0;
+}
+
+.section-item {
+  margin-bottom: 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.section-item:hover {
+  border-color: #0a3d5c;
+  box-shadow: 0 2px 8px rgba(10, 61, 92, 0.1);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  cursor: pointer;
+  background: white;
+  transition: background 0.3s ease;
+}
+
+.section-header:hover {
+  background: #f8f9fa;
+}
+
+.section-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.section-icon {
+  font-size: 22px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.section-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.questions-count {
+  font-size: 13px;
+  color: #666;
+  background: #f0f0f0;
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+
+.toggle-icon {
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.toggle-icon.expanded {
+  transform: rotate(180deg);
+}
+
+/* Questions Wrapper */
+.questions-wrapper {
+  background: #fafafa;
+  border-top: 1px solid #e5e5e5;
+  padding: 15px 20px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.question-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.question-item:last-child {
+  border-bottom: none;
+}
+
+.question-bullet {
+  font-size: 18px;
+  color: #0a3d5c;
+}
+
+.question-text {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Course Content Section */
+.course-content-section {
+  padding: 60px 0;
+  background-color: #f8f9fa;
+}
+
+.content-header {
+  margin-bottom: 30px;
+}
+
+.content-main-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.content-stats {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #666;
+  font-size: 14px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-icon {
+  font-size: 18px;
+}
+
+/* Content Sections */
+.content-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.content-section-item {
+  border: none;
+  border-bottom: none;
+  overflow: hidden;
+  background: transparent;
+  transition: all 0.3s ease;
+  margin-bottom: 8px;
+}
+
+.content-section-item:first-child {
+  border-radius: 0;
+}
+
+.content-section-item:last-child {
+  border-radius: 0;
+  border-bottom: none;
+}
+
+.content-section-item:hover {
+  background: transparent;
+}
+
+.content-section-header {
+  padding: 20px 24px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.content-section-header:hover {
+  background: transparent;
+}
+
+.content-section-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.content-toggle-icon {
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  margin-right: 0;
+}
+
+.content-toggle-icon.expanded {
+  transform: rotate(180deg);
+}
+
+.content-section-title-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.content-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.lectures-count {
+  font-size: 13px;
+  color: #999;
+  font-weight: 400;
+}
+
+/* Lectures Wrapper */
+.lectures-wrapper {
+  background: transparent;
+  border-top: none;
+  animation: slideDown 0.3s ease;
+  padding: 0;
+  padding-bottom: 8px;
+}
+
+.lecture-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  padding-right: 16px;
+  border-bottom: 1px solid #e5e5e5;
+  transition: background 0.2s ease;
+  background: transparent;
+  margin: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #e5e5e5;
+}
+
+.lecture-item:hover:not(.locked) {
+  background: #fafafa;
+}
+
+.lecture-item:last-child {
+  margin-bottom: 16px;
+}
+
+.lecture-item:first-child {
+  margin-top: 16px;
+}
+
+.lecture-item.locked {
+  opacity: 1;
+}
+
+.lecture-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.lecture-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  background: #C9E5F1;
+  border-radius: 8px;
+}
+
+.lecture-item.locked .lecture-icon {
+  background: #f5f5f5;
+}
+
+.lecture-title {
+  font-size: 14px;
+  color: #333;
+  font-weight: 400;
+}
+
+.lecture-item.locked .lecture-title {
+  color: #333;
+}
+
+.lecture-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lecture-duration {
+  font-size: 13px;
+  color: #999;
+  font-weight: 400;
+}
+
+.lecture-item.locked .lecture-duration {
+  color: #999;
+}
+
+.lock-icon {
+  font-size: 16px;
+  opacity: 0.5;
+}
+
+/* Instructor Section */
+.instructor-section {
+  .section-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-align: right;
+    color: #000;
+  }
+
+  .instructor-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .instructor-image {
+    flex: 0 0 280px;
+
+    img {
+      width: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .instructor-info {
+    flex: 1;
+    text-align: right;
+    color: #000;
+
+    .instructor-name {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #000;
+    }
+
+    .instructor-position {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 15px;
+      color: #000;
+    }
+
+    .instructor-description {
+      font-size: 16px;
+      color: #000;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .instructor-qualifications {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        position: relative;
+        padding-right: 18px;
+        margin-bottom: 10px;
+        font-size: 15px;
+        color: #000;
+
+        &::before {
+          content: "•";
+          position: absolute;
+          right: 0;
+          color: #000;
+          font-weight: bold;
+        }
+      }
+    }
+  }
+}
+
+/* For Whom Section */
+.for-whom-section {
+  padding: 40px 0;
+  text-align: right;
+
+  .for-whom-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 40px;
+  }
+
+  .for-whom-card {
+    position: relative;
+    background: #fff;
+    border-radius: 10px;
+    padding: 30px 25px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+    min-height: 180px;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .number-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 26px;
+      height: 26px;
+      color: #fff;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .for-whom-card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 12px;
+      padding-top: 25px;
+    }
+
+    .for-whom-card-description {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.8;
+      margin: 0;
+    }
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .for-whom-section {
+    padding: 40px 0;
+
+    .for-whom-title {
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+
+    .for-whom-card {
+      padding: 25px 20px;
+    }
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .blue-header {
+    padding: 40px 20px 100px;
+  }
+
+  .header-content {
+    padding-top: 20px;
+  }
+
+  .course-title {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+
+  .course-description {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .white-card {
+    padding: 30px 20px;
+  }
+
+  .video-section {
+    padding-left: 0;
+    margin-bottom: 30px;
+  }
+
+  .sections-list {
+    padding-right: 0;
+    border-right: none;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 30px;
+    margin-top: 30px;
+  }
+
+  .action-buttons {
+    padding-right: 0;
+    margin-bottom: 25px;
+  }
+
+  .rating-section {
+    padding-right: 0;
+  }
+
+  .instructor-card {
+    flex-direction: column;
+    text-align: center;
+
+    .instructor-image {
+      margin-bottom: 20px;
+    }
+
+    .instructor-info {
+      text-align: right;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .blue-header {
+    padding: 30px 15px 80px;
+    min-height: 450px;
+  }
+
+  .course-title {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .course-description {
+    font-size: 16px;
+  }
+
+  .price-value {
+    font-size: 24px;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    font-size: 15px;
+  }
+
+  .rating-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .white-card-section {
+    margin-top: -80px;
+  }
+
+  .content-main-title {
+    font-size: 24px;
+  }
+
+  .content-section-header {
+    padding: 16px 18px;
+  }
+
+  .lecture-item {
+    padding: 14px 18px;
+    padding-right: 38px;
+  }
+
+  .instructor-section {
+    padding: 40px 0;
+
+    .section-title {
+      font-size: 24px;
+      margin-bottom: 25px;
+    }
+
+    .instructor-name {
+      font-size: 20px;
+    }
+  }
+
+  .for-whom-section {
+    padding: 40px 0;
+  }
+
+  .for-whom-title {
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+
+  .for-whom-card {
+    padding: 30px 20px;
+  }
+
+  .for-whom-number {
+    font-size: 42px;
+    margin-bottom: 12px;
+  }
+
+  .for-whom-card-title {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0 15px;
+  }
+
+  .blue-header {
+    padding: 20px 15px 60px;
+    min-height: 380px;
+  }
+
+  .instructor-badge {
+    margin-bottom: 15px;
+  }
+
+  .instructor-img {
+    width: 35px;
+    height: 35px;
+  }
+
+  .instructor-name {
+    font-size: 14px;
+  }
+
+  .course-title {
+    font-size: 18px;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .course-description {
+    font-size: 13px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+  }
+
+  .price-value {
+    font-size: 18px;
+  }
+
+  .white-card {
+    padding: 15px 12px;
+  }
+
+  .white-card-section {
+    margin-top: -50px;
+    padding-bottom: 30px;
+  }
+
+  .section-header {
+    padding: 12px;
+  }
+
+  .section-title {
+    font-size: 13px;
+  }
+
+  .section-icon {
+    font-size: 16px;
+  }
+
+  .questions-count {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+
+  .question-text {
+    font-size: 12px;
+  }
+
+  .intro-title {
+    font-size: 16px;
+    margin-bottom: 5px;
+  }
+
+  .intro-description {
+    font-size: 12px;
+  }
+
+  .rating-stars {
+    gap: 5px;
+  }
+
+  .star-icon {
+    font-size: 18px;
+  }
+
+  .rating-value {
+    font-size: 14px;
+  }
+
+  .rating-details {
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+
+  .content-main-title {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .content-stats {
+    font-size: 12px;
+  }
+
+  .content-section-header {
+    padding: 12px 14px;
+  }
+
+  .content-section-title {
+    font-size: 13px;
+  }
+
+  .lectures-count {
+    font-size: 11px;
+  }
+
+  .lecture-item {
+    padding: 10px 14px;
+    padding-right: 28px;
+    margin: 6px 12px;
+  }
+
+  .lecture-title {
+    font-size: 12px;
+  }
+
+  .lecture-duration {
+    font-size: 11px;
+  }
+
+  .lecture-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .instructor-section {
+    padding: 25px 0;
+
+    .section-title {
+      font-size: 18px;
+      margin-bottom: 18px;
+    }
+
+    .instructor-name {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .instructor-position {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .instructor-description {
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .instructor-qualifications li {
+      font-size: 12px;
+      margin-bottom: 8px;
+      padding-right: 15px;
+    }
+
+    .instructor-image {
+      flex: 0 0 100%;
+      margin-bottom: 20px;
+    }
+  }
+
+  .for-whom-section {
+    padding: 25px 0;
+  }
+
+  .for-whom-title {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .for-whom-card {
+    padding: 20px 15px;
+    margin-bottom: 15px;
+    min-height: 160px;
+  }
+
+  .number-badge {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 12px !important;
+    top: 15px !important;
+    right: 15px !important;
+  }
+
+  .for-whom-card-title {
+    font-size: 15px;
+    margin-bottom: 8px;
+    padding-top: 20px;
+  }
+
+  .for-whom-card-description {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}

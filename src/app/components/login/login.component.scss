@@ -1,0 +1,360 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.login-split {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  gap: 0;
+  padding: 0;
+}
+
+/* Utility Class for Center Text */
+.text-center {
+  text-align: center;
+}
+
+/* Left Panel */
+.panel.left {
+  width: 100%;
+  order: 1; // الصورة أولاً على الشاشات الصغيرة
+  padding: 1.5rem 1rem 1rem 1rem; // مسافة من الأعلى
+}
+
+.image-wrapper {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 220px; // حجم أصغر للموبايل
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 500px;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 63, 88, 0.65);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.title {
+  font-size: 18px; // حجم أصغر للموبايل
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 12px; // حجم أصغر للموبايل
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+/* Right Panel */
+.panel.right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  order: 2; // الفورم ثانياً على الشاشات الصغيرة
+  width: 100%;
+  padding: 1rem;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+}
+
+.welcome {
+  font-size: 22px; // حجم أصغر للموبايل
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.2rem;
+}
+
+.small {
+  color: #777;
+  font-size: 14px; // حجم أصغر للموبايل
+  margin-bottom: 1rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem; // مسافة أصغر للموبايل
+}
+
+.input-wrapper {
+  margin-bottom: 0.3rem;
+}
+
+.input-label {
+  display: flex;
+  align-items: center;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 6px 10px; // padding أصغر للموبايل
+  position: relative;
+  transition: border-color 0.3s ease;
+
+  &.error {
+    border-color: #dc3545;
+  }
+
+  &:focus-within {
+    border-color: #1e5f71;
+  }
+}
+
+.input-label .icon {
+  color: #777;
+  margin-left: 8px;
+}
+
+.input-label input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 13px; // حجم أصغر للموبايل
+  color: #333;
+  padding-left: 30px;
+}
+
+.toggle-password {
+  position: absolute;
+  left: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  z-index: 2;
+}
+
+.error-icon {
+  position: absolute;
+  left: 40px;
+  color: #dc3545;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: 4px;
+  text-align: right;
+  padding-right: 12px;
+}
+
+.btn-primary {
+  width: 100%;
+  background: #1e5f71;
+  color: #fff;
+  border: none;
+  padding: 9px; // padding أصغر للموبايل
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px; // حجم خط أصغر للموبايل
+  cursor: pointer;
+  transition: background 0.3s ease;
+
+  &:hover:not(:disabled) {
+    background: #174a58;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.divider {
+  position: relative;
+  text-align: center;
+  margin: 1rem 0; // مسافة أصغر للموبايل
+  color: #888;
+  font-size: 12px; // حجم أصغر للموبايل
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  height: 1px;
+  width: 40%;
+  background: #e0e0e0;
+  position: absolute;
+  top: 50%;
+}
+
+.divider::before {
+  right: 55%;
+}
+
+.divider::after {
+  left: 55%;
+}
+
+.socials {
+  display: flex;
+  gap: 10px; // مسافة أصغر للموبايل
+}
+
+.btn-social {
+  flex: 1;
+  padding: 6px 15px; // padding أصغر للموبايل
+  border-radius: 6px;
+  border: 1px solid #145274;
+  font-weight: 500;
+  font-size: 12px; // حجم أصغر للموبايل
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px; // ارتفاع أصغر للموبايل
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.3s ease;
+
+  &:hover {
+    background: rgba(20, 82, 116, 0.05);
+  }
+}
+
+.btn-social.facebook i {
+  color: #1877f2;
+}
+
+.btn-social.google i {
+  color: #ea4335;
+}
+
+.create-account {
+  display: block;
+  margin-top: 0.8rem; // مسافة أصغر للموبايل
+  text-align: center;
+  font-size: 12px; // حجم أصغر للموبايل
+  color: #1e5f71;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (min-width: 992px) {
+  .login-split {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    gap: 3rem;
+    padding: 2rem 1rem;
+  }
+
+  .panel.left {
+    flex: 0 0 40%;
+    display: flex;
+    justify-content: center;
+    order: 0; // الصورة على اليسار في الشاشات الكبيرة
+    padding: 0;
+  }
+
+  .image-wrapper {
+    margin-top: 10px;
+    height: 500px; // الحجم الكامل للشاشات الكبيرة
+  }
+
+  .title {
+    font-size: 26px; // الحجم الكامل للشاشات الكبيرة
+    margin-bottom: 0.8rem;
+  }
+
+  .subtitle {
+    font-size: 14px; // الحجم الكامل للشاشات الكبيرة
+    line-height: 1.7;
+  }
+
+  .panel.right {
+    flex: 0 0 40%;
+    order: 0;
+    padding: 0;
+  }
+
+  .form-card {
+    max-width: 400px;
+    padding: 0;
+  }
+
+  .welcome {
+    font-size: 30px; // الحجم الكامل للشاشات الكبيرة
+    margin-bottom: 0.3rem;
+  }
+
+  .small {
+    font-size: 20px; // الحجم الكامل للشاشات الكبيرة
+    margin-bottom: 1.2rem;
+  }
+
+  .login-form {
+    gap: 1rem;
+  }
+
+  .input-wrapper {
+    margin-bottom: 0.5rem;
+  }
+
+  .input-label {
+    padding: 8px 12px; // padding كامل للشاشات الكبيرة
+  }
+
+  .input-label input {
+    font-size: 14px; // حجم كامل للشاشات الكبيرة
+  }
+
+  .btn-primary {
+    padding: 11px; // padding كامل للشاشات الكبيرة
+    font-size: 16px;
+  }
+
+  .divider {
+    margin: 1.5rem 0;
+    font-size: 13px;
+  }
+
+  .socials {
+    gap: 12px;
+  }
+
+  .btn-social {
+    padding: 8px 20px;
+    font-size: 13px;
+    gap: 8px;
+    height: 44px; // ارتفاع كامل للشاشات الكبيرة
+  }
+
+  .create-account {
+    margin-top: 1rem;
+    font-size: 13px;
+  }
+}

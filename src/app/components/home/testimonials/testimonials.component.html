@@ -1,0 +1,25 @@
+<div class="testimonials-section" dir="rtl">
+  <h2 class="section-title">آراء المتدربين</h2>
+
+  <div class="testimonial-card">
+    <p class="testimonial-text">"{{ currentTestimonial.content }}"</p>
+
+    <div class="author-info">
+     
+      <img
+        [src]="currentTestimonial.image"
+        [alt]="currentTestimonial.name"
+        class="author-image"
+      /> <span class="author-name">{{ currentTestimonial.name }}</span>
+    </div>
+  </div>
+
+  <div class="dots">
+    <button
+      *ngFor="let testimonial of testimonials; let i = index"
+      class="dot"
+      [class.active]="currentIndex === i"
+      (click)="goToSlide(i)">
+    </button>
+  </div>
+</div>

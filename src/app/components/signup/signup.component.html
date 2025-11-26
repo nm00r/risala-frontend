@@ -1,0 +1,158 @@
+<div class="login-split" dir="rtl">
+  <!-- Right Panel - Form -->
+  <div class="panel right">
+    <div class="form-card">
+      <h2 class="welcome text-center">إنشاء حساب جديد</h2>
+      <p class="small text-center">انضم إلينا المستمر واكتب بداية رحلة نحو التميز</p>
+
+      <!-- رسالة خطأ عامة -->
+      <div class="alert alert-danger" *ngIf="errorMessage" role="alert">
+        {{ errorMessage }}
+      </div>
+
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="login-form">
+
+        <!-- Row 1: First Name + Last Name -->
+        <div class="input-row">
+          <!-- First Name Input -->
+          <div class="input-wrapper">
+            <label class="input-label" [class.error]="firstNameControl?.invalid && firstNameControl?.touched">
+              <span class="icon"><i class="fa-regular fa-user"></i></span>
+              <input type="text" formControlName="firstName" placeholder="الاسم الأول" />
+              <span class="error-icon" *ngIf="firstNameControl?.invalid && firstNameControl?.touched">
+                <i class="fa-solid fa-circle-exclamation"></i>
+              </span>
+            </label>
+            <div class="error-message" *ngIf="firstNameControl?.invalid && firstNameControl?.touched">
+              {{ getFirstNameError() }}
+            </div>
+          </div>
+
+          <!-- Last Name Input -->
+          <div class="input-wrapper">
+            <label class="input-label" [class.error]="lastNameControl?.invalid && lastNameControl?.touched">
+              <span class="icon"><i class="fa-regular fa-user"></i></span>
+              <input type="text" formControlName="lastName" placeholder="اسم العائلة" />
+              <span class="error-icon" *ngIf="lastNameControl?.invalid && lastNameControl?.touched">
+                <i class="fa-solid fa-circle-exclamation"></i>
+              </span>
+            </label>
+            <div class="error-message" *ngIf="lastNameControl?.invalid && lastNameControl?.touched">
+              {{ getLastNameError() }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Email (Full Width) -->
+        <div class="input-wrapper">
+          <label class="input-label" [class.error]="emailControl?.invalid && emailControl?.touched">
+            <span class="icon"><i class="fa-regular fa-envelope"></i></span>
+            <input type="email" formControlName="email" placeholder="البريد الإلكتروني" />
+            <span class="error-icon" *ngIf="emailControl?.invalid && emailControl?.touched">
+              <i class="fa-solid fa-circle-exclamation"></i>
+            </span>
+          </label>
+          <div class="error-message" *ngIf="emailControl?.invalid && emailControl?.touched">
+            {{ getEmailError() }}
+          </div>
+        </div>
+
+        <!-- Row 3: Phone + Gender -->
+        <div class="input-row">
+          <!-- Phone Input -->
+          <div class="input-wrapper">
+            <label class="input-label" [class.error]="phoneControl?.invalid && phoneControl?.touched">
+              <span class="icon"><i class="fa-solid fa-phone"></i></span>
+              <input type="tel" formControlName="phone" placeholder="رقم الجوال" />
+              <span class="error-icon" *ngIf="phoneControl?.invalid && phoneControl?.touched">
+                <i class="fa-solid fa-circle-exclamation"></i>
+              </span>
+            </label>
+            <div class="error-message" *ngIf="phoneControl?.invalid && phoneControl?.touched">
+              {{ getPhoneError() }}
+            </div>
+          </div>
+
+          <!-- Gender Select -->
+          <div class="input-wrapper">
+            <label class="input-label" [class.error]="genderControl?.invalid && genderControl?.touched">
+              <span class="icon"><i class="fa-solid fa-venus-mars"></i></span>
+              <select formControlName="gender">
+                <option value="" disabled selected>الجنس</option>
+                <option value="male">ذكر</option>
+                <option value="female">أنثى</option>
+              </select>
+              <span class="error-icon" *ngIf="genderControl?.invalid && genderControl?.touched">
+                <i class="fa-solid fa-circle-exclamation"></i>
+              </span>
+            </label>
+            <div class="error-message" *ngIf="genderControl?.invalid && genderControl?.touched">
+              {{ getGenderError() }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: Password + Confirm Password -->
+        <div class="input-row">
+          <!-- Password Input -->
+          <div class="input-wrapper">
+            <label class="input-label" [class.error]="passwordControl?.invalid && passwordControl?.touched">
+              <span class="icon"><i class="fa-solid fa-lock"></i></span>
+              <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="كلمة المرور" />
+              <button type="button" class="toggle-password" (click)="togglePasswordVisibility()">
+                <i class="fa" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+              </button>
+              <span class="error-icon" *ngIf="passwordControl?.invalid && passwordControl?.touched">
+                <i class="fa-solid fa-circle-exclamation"></i>
+              </span>
+            </label>
+            <div class="error-message" *ngIf="passwordControl?.invalid && passwordControl?.touched">
+              {{ getPasswordError() }}
+            </div>
+          </div>
+
+          <!-- Confirm Password Input -->
+          <div class="input-wrapper">
+            <label class="input-label" [class.error]="confirmPasswordControl?.invalid && confirmPasswordControl?.touched">
+              <span class="icon"><i class="fa-solid fa-lock"></i></span>
+              <input type="password" formControlName="confirmPassword" placeholder="تأكيد كلمة المرور" />
+              <span class="error-icon" *ngIf="confirmPasswordControl?.invalid && confirmPasswordControl?.touched">
+                <i class="fa-solid fa-circle-exclamation"></i>
+              </span>
+            </label>
+            <div class="error-message" *ngIf="confirmPasswordControl?.invalid && confirmPasswordControl?.touched">
+              {{ getConfirmPasswordError() }}
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary" type="submit" [disabled]="signupForm.invalid || isLoading">
+          <span *ngIf="!isLoading">إنشاء حساب</span>
+          <span *ngIf="isLoading">
+            <i class="fa fa-spinner fa-spin"></i> جاري إنشاء الحساب...
+          </span>
+        </button>
+      </form>
+
+      <div class="divider"><span>أو</span></div>
+
+      <a class="create-account" routerLink="/login">لديك حساب؟ سجل دخولك الآن</a>
+    </div>
+  </div>
+
+  <!-- Left Panel - Image -->
+  <div class="panel left">
+    <div class="image-wrapper">
+      <img
+        src="assets/img/15844b021252eafe03c6030197bc5efba2502a19.png"
+        alt="classroom"
+      />
+      <div class="overlay">
+        <h1 class="title">بوابتك للتميّز المهني</h1>
+        <p class="subtitle">
+          انضم إلى منصتنا التعليمية الرائدة وابدأ رحلتك نحو تحقيق أهدافك المهنية بثقة واحترافية.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
